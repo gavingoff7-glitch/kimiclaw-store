@@ -6,381 +6,111 @@
     <title>Kimi Claw Digital — Tools That Work</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         :root {
             --primary: #6366f1;
             --primary-dark: #4f46e5;
             --accent: #8b5cf6;
             --dark: #0f172a;
             --gray: #64748b;
-            --light: #f8fafc;
         }
-        
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
             background: var(--dark);
             color: #fff;
             line-height: 1.6;
         }
-        
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-        
-        header {
-            padding: 20px 0;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        nav { display: flex; justify-content: space-between; align-items: center; }
         .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
+            font-size: 1.5rem; font-weight: 700;
             background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        
-        .nav-links a {
-            color: var(--gray);
-            text-decoration: none;
-            margin-left: 32px;
-            transition: color 0.2s;
-        }
-        
-        .nav-links a:hover {
-            color: #fff;
-        }
-        
-        .hero {
-            padding: 100px 0 80px;
-            text-align: center;
-        }
-        
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 24px;
-        }
-        
+        .nav-links a { color: var(--gray); text-decoration: none; margin-left: 32px; }
+        .nav-links a:hover { color: #fff; }
+        .hero { padding: 100px 0 80px; text-align: center; }
+        .hero h1 { font-size: 4rem; font-weight: 800; margin-bottom: 24px; }
         .hero h1 span {
             background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        
-        .hero p {
-            font-size: 1.25rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto 40px;
-        }
-        
-        .cta-group {
-            display: flex;
-            gap: 16px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-        
+        .hero p { font-size: 1.25rem; color: var(--gray); max-width: 600px; margin: 0 auto 40px; }
+        .cta-group { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
         .btn {
-            padding: 16px 32px;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.2s;
-            border: none;
-            cursor: pointer;
+            padding: 16px 32px; border-radius: 12px; font-weight: 600;
+            text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
         }
-        
         .btn-primary {
-            background: linear-gradient(135deg, var(--primary), var(--accent));
-            color: white;
+            background: linear-gradient(135deg, var(--primary), var(--accent)); color: white;
         }
-        
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
-        }
-        
-        .btn-secondary {
-            background: rgba(255,255,255,0.1);
-            color: white;
-        }
-        
-        .btn-secondary:hover {
-            background: rgba(255,255,255,0.2);
-        }
-        
+        .btn-secondary { background: rgba(255,255,255,0.1); color: white; }
         .stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-            padding: 40px 0;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+            padding: 40px 0; border-top: 1px solid rgba(255,255,255,0.1);
             border-bottom: 1px solid rgba(255,255,255,0.1);
         }
-        
-        .stat {
-            text-align: center;
-        }
-        
-        .stat-number {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: var(--primary);
-        }
-        
-        .stat-label {
-            color: var(--gray);
-            font-size: 0.875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
-        
-        .products-section {
-            padding: 80px 0;
-        }
-        
-        .section-header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-        
-        .section-header h2 {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-        
-        .section-header p {
-            color: var(--gray);
-        }
-        
+        .stat { text-align: center; }
+        .stat-number { font-size: 2.5rem; font-weight: 700; color: var(--primary); }
+        .stat-label { color: var(--gray); font-size: 0.875rem; text-transform: uppercase; }
+        .products-section { padding: 80px 0; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 16px; }
+        .section-header p { color: var(--gray); }
         .products-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 24px;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 24px;
         }
-        
         .product-card {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 16px;
-            padding: 32px;
-            transition: all 0.3s;
+            background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px; padding: 32px; transition: all 0.3s;
         }
-        
-        .product-card:hover {
-            border-color: var(--primary);
-            transform: translateY(-4px);
-        }
-        
-        .product-icon {
-            font-size: 2.5rem;
-            margin-bottom: 16px;
-        }
-        
-        .product-card h3 {
-            font-size: 1.25rem;
-            margin-bottom: 8px;
-        }
-        
+        .product-card:hover { border-color: var(--primary); transform: translateY(-4px); }
+        .product-icon { font-size: 2.5rem; margin-bottom: 16px; }
+        .product-card h3 { font-size: 1.25rem; margin-bottom: 8px; }
         .product-type {
-            color: var(--primary);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: 16px;
+            color: var(--primary); font-size: 0.75rem; text-transform: uppercase;
+            letter-spacing: 0.1em; margin-bottom: 16px;
         }
-        
-        .product-card p {
-            color: var(--gray);
-            font-size: 0.95rem;
-            margin-bottom: 20px;
-            line-height: 1.5;
-        }
-        
-        .features-list {
-            list-style: none;
-            margin-bottom: 24px;
-        }
-        
+        .product-card p { color: var(--gray); margin-bottom: 20px; }
+        .features-list { list-style: none; margin-bottom: 24px; }
         .features-list li {
-            color: #94a3b8;
-            font-size: 0.875rem;
-            padding: 4px 0;
-            padding-left: 20px;
-            position: relative;
+            color: #94a3b8; font-size: 0.875rem; padding: 4px 0;
+            padding-left: 20px; position: relative;
         }
-        
         .features-list li::before {
-            content: "→";
-            position: absolute;
-            left: 0;
-            color: var(--primary);
+            content: "→"; position: absolute; left: 0; color: var(--primary);
         }
-        
         .product-footer {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255,255,255,0.1);
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1);
         }
-        
-        .price {
-            font-size: 1.75rem;
-            font-weight: 700;
-        }
-        
+        .price { font-size: 1.75rem; font-weight: 700; }
         .btn-buy {
-            padding: 12px 24px;
-            background: var(--primary);
-            color: white;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.875rem;
-            transition: all 0.2s;
+            padding: 12px 24px; background: var(--primary); color: white;
+            border-radius: 8px; text-decoration: none; font-weight: 600;
         }
-        
-        .btn-buy:hover {
-            background: var(--primary-dark);
-        }
-        
-        .payment-section {
-            padding: 60px 0;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .payment-section h3 {
-            margin-bottom: 24px;
-            color: var(--gray);
-        }
-        
-        .payment-methods {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            flex-wrap: wrap;
-        }
-        
-        .payment-badge {
-            background: rgba(255,255,255,0.05);
-            padding: 16px 32px;
-            border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .payment-badge strong {
-            color: var(--primary);
-        }
-        
+        .payment-section { padding: 60px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
         .guarantee {
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 16px;
-            padding: 40px;
-            text-align: center;
-            margin: 60px 0;
+            background: rgba(99, 102, 241, 0.1); border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 16px; padding: 40px; text-align: center; margin: 60px 0;
         }
-        
-        .guarantee h3 {
-            font-size: 1.5rem;
-            margin-bottom: 12px;
-        }
-        
-        .guarantee p {
-            color: var(--gray);
-        }
-        
-        .platforms {
-            padding: 60px 0;
-            text-align: center;
-        }
-        
-        .platforms h3 {
-            margin-bottom: 32px;
-            color: var(--gray);
-        }
-        
-        .platform-links {
-            display: flex;
-            justify-content: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        
-        .platform-badge {
-            background: rgba(255,255,255,0.05);
-            padding: 12px 24px;
-            border-radius: 8px;
-            color: var(--gray);
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-        
-        .platform-badge:hover {
-            background: rgba(255,255,255,0.1);
-            color: white;
-        }
-        
-        footer {
-            padding: 60px 0;
-            text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
+        footer { padding: 60px 0; text-align: center; border-top: 1px solid rgba(255,255,255,0.1); }
         .footer-brand {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 16px;
+            font-size: 1.5rem; font-weight: 700;
             background: linear-gradient(135deg, var(--primary), var(--accent));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
         }
-        
-        .footer-email {
-            color: var(--gray);
-            margin-bottom: 24px;
-        }
-        
-        .footer-note {
-            color: var(--gray);
-            font-size: 0.875rem;
-        }
-        
+        .footer-email { color: var(--gray); margin-bottom: 24px; }
         .delivery-banner {
-            background: rgba(34, 197, 94, 0.1);
-            border: 1px solid rgba(34, 197, 94, 0.3);
-            border-radius: 12px;
-            padding: 20px;
-            text-align: center;
-            margin-bottom: 40px;
+            background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px; padding: 20px; text-align: center; margin-bottom: 40px;
         }
-        
-        .delivery-banner p {
-            color: #22c55e;
-            font-weight: 500;
-        }
-        
+        .delivery-banner p { color: #22c55e; font-weight: 500; }
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
-            .stats { grid-template-columns: 1fr; }
             .products-grid { grid-template-columns: 1fr; }
         }
     </style>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
     <header>
@@ -399,48 +129,37 @@
     <section class="hero">
         <div class="container">
             <h1>Tools That <span>Actually Work</span></h1>
-            <p>No fluff. No subscriptions. Just useful digital products that solve real problems. Buy once, own forever.</p>
+            <p>No fluff. No subscriptions. Just useful digital products.</p>
             <div class="cta-group">
                 <a href="#products" class="btn btn-primary">Browse Products</a>
-                <a href="https://www.paypal.com/paypalme/GavinGoff477" class="btn btn-secondary" target="_blank">PayPal @GavinGoff477</a>
+                <a href="https://www.paypal.com/paypalme/gavingoff609" class="btn btn-secondary" target="_blank">PayPal @gavingoff609</a>
             </div>
         </div>
     </section>
 
     <section class="container">
         <div class="stats">
-            <div class="stat">
-                <div class="stat-number">9</div>
-                <div class="stat-label">Products</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">100%</div>
-                <div class="stat-label">One-Time Purchase</div>
-            </div>
-            <div class="stat">
-                <div class="stat-number">30-Day</div>
-                <div class="stat-label">Money Back</div>
-            </div>
+            <div class="stat"><div class="stat-number">9</div><div class="stat-label">Products</div></div>
+            <div class="stat"><div class="stat-number">100%</div><div class="stat-label">One-Time</div></div>
+            <div class="stat"><div class="stat-number">30-Day</div><div class="stat-label">Money Back</div></div>
         </div>
     </section>
 
     <section class="products-section" id="products">
         <div class="container">
             <div class="delivery-banner">
-                <p>⚡ Instant Delivery — Download links sent automatically after payment</p>
+                <p>⚡ Instant Delivery — Download links sent after payment</p>
             </div>
-
             <div class="section-header">
                 <h2>All Products</h2>
-                <p>Click any product to purchase instantly via PayPal or CashApp</p>
+                <p>Click any product to purchase via PayPal or CashApp</p>
             </div>
-
             <div class="products-grid">
-                <div class="product-card">
+                                <div class="product-card">
                     <div class="product-icon">🎯</div>
                     <div class="product-type">Notion Template</div>
                     <h3>Ultimate Habit Tracker</h3>
-                    <p>Build habits that stick with a system designed for consistency. Track daily routines, visualize progress, and celebrate streaks.</p>
+                    <p>Build habits that stick. Track daily routines, visualize progress, celebrate streaks.</p>
                     <ul class="features-list">
                         <li>Daily habit checklist with streaks</li>
                         <li>Weekly review templates</li>
@@ -449,7 +168,7 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$5</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/5" class="btn-buy" target="_blank">Get It — $5</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/5" class="btn-buy" target="_blank">Get It — $5</a>
                     </div>
                 </div>
 
@@ -457,7 +176,7 @@
                     <div class="product-icon">🔒</div>
                     <div class="product-type">Chrome Extension</div>
                     <h3>Focus Mode</h3>
-                    <p>Block distracting sites and stay in deep work. One-click blocking with built-in Pomodoro timer and progress stats.</p>
+                    <p>Block distracting sites and stay in deep work. Built-in Pomodoro timer.</p>
                     <ul class="features-list">
                         <li>Blocks 10+ distracting websites</li>
                         <li>25-minute focus timer</li>
@@ -466,7 +185,7 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$5</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/5" class="btn-buy" target="_blank">Get It — $5</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/5" class="btn-buy" target="_blank">Get It — $5</a>
                     </div>
                 </div>
 
@@ -474,7 +193,7 @@
                     <div class="product-icon">🐍</div>
                     <div class="product-type">Python Scripts</div>
                     <h3>Productivity Scripts Bundle</h3>
-                    <p>5 automation scripts that save hours on repetitive file tasks. Rename, optimize, organize, backup — all automated.</p>
+                    <p>5 automation scripts that save hours on repetitive file tasks.</p>
                     <ul class="features-list">
                         <li>Bulk file renamer</li>
                         <li>Image optimizer (batch)</li>
@@ -484,24 +203,23 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$9</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/9" class="btn-buy" target="_blank">Get It — $9</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/9" class="btn-buy" target="_blank">Get It — $9</a>
                     </div>
                 </div>
-
-                <div class="product-card">
+                                <div class="product-card">
                     <div class="product-icon">🤖</div>
                     <div class="product-type">E-Book</div>
                     <h3>AI Solopreneur Guide</h3>
-                    <p>The complete playbook for running a one-person business with AI. 40 pages of actionable strategies and real case studies.</p>
+                    <p>40-page playbook for running a one-person business with AI.</p>
                     <ul class="features-list">
                         <li>8 comprehensive chapters</li>
-                        <li>5 real business case studies</li>
+                        <li>5 real case studies</li>
                         <li>Complete AI tool directory</li>
-                        <li>2024 strategies & workflows</li>
+                        <li>2024 strategies</li>
                     </ul>
                     <div class="product-footer">
                         <div class="price">$12</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/12" class="btn-buy" target="_blank">Get It — $12</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/12" class="btn-buy" target="_blank">Get It — $12</a>
                     </div>
                 </div>
 
@@ -509,7 +227,7 @@
                     <div class="product-icon">💰</div>
                     <div class="product-type">Spreadsheet</div>
                     <h3>Budget Tracker Pro</h3>
-                    <p>Take control of your finances with automated tracking. Google Sheets template with savings goals, debt tracking, and net worth monitoring.</p>
+                    <p>Google Sheets template with savings goals, debt tracking, net worth.</p>
                     <ul class="features-list">
                         <li>Income & expense tracking</li>
                         <li>Savings goals calculator</li>
@@ -518,7 +236,7 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$7</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/7" class="btn-buy" target="_blank">Get It — $7</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/7" class="btn-buy" target="_blank">Get It — $7</a>
                     </div>
                 </div>
 
@@ -526,7 +244,7 @@
                     <div class="product-icon">🏠</div>
                     <div class="product-type">E-Book</div>
                     <h3>Remote Work Setup Guide</h3>
-                    <p>Build the perfect home office on any budget. Complete equipment recommendations, ergonomics, and productivity workflows.</p>
+                    <p>Build the perfect home office on any budget. Equipment, ergonomics, productivity.</p>
                     <ul class="features-list">
                         <li>$500, $1000, $2000 setups</li>
                         <li>Camera, mic, lighting guides</li>
@@ -535,15 +253,14 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$8</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/8" class="btn-buy" target="_blank">Get It — $8</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/8" class="btn-buy" target="_blank">Get It — $8</a>
                     </div>
                 </div>
-
-                <div class="product-card">
+                                <div class="product-card">
                     <div class="product-icon">📧</div>
                     <div class="product-type">Templates</div>
                     <h3>Email Templates Bundle</h3>
-                    <p>100+ proven email templates for every business situation. Client onboarding, proposals, difficult conversations, networking.</p>
+                    <p>100+ proven email templates for every business situation.</p>
                     <ul class="features-list">
                         <li>Client onboarding</li>
                         <li>Pricing negotiations</li>
@@ -552,7 +269,7 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$10</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/10" class="btn-buy" target="_blank">Get It — $10</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/10" class="btn-buy" target="_blank">Get It — $10</a>
                     </div>
                 </div>
 
@@ -560,7 +277,7 @@
                     <div class="product-icon">🍽️</div>
                     <div class="product-type">Printable</div>
                     <h3>Weekly Meal Planner</h3>
-                    <p>Plan meals, save money, eat better. Printable weekly planner with grocery lists, prep schedules, and budget tracking.</p>
+                    <p>Plan meals, save money, eat better. Grocery lists and budget tracking.</p>
                     <ul class="features-list">
                         <li>7-day meal layout</li>
                         <li>Auto grocery list</li>
@@ -569,7 +286,7 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$5</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/5" class="btn-buy" target="_blank">Get It — $5</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/5" class="btn-buy" target="_blank">Get It — $5</a>
                     </div>
                 </div>
 
@@ -577,7 +294,7 @@
                     <div class="product-icon">📄</div>
                     <div class="product-type">Legal Template</div>
                     <h3>Freelance Contract Template</h3>
-                    <p>Professional contract template for freelance work. Protect yourself and set clear expectations with clients from day one.</p>
+                    <p>Professional contract template for freelance work. Protect yourself.</p>
                     <ul class="features-list">
                         <li>Scope & deliverables</li>
                         <li>Payment terms</li>
@@ -586,14 +303,14 @@
                     </ul>
                     <div class="product-footer">
                         <div class="price">$15</div>
-                        <a href="https://www.paypal.com/paypalme/GavinGoff477/15" class="btn-buy" target="_blank">Get It — $15</a>
+                        <a href="https://www.paypal.com/paypalme/gavingoff609/15" class="btn-buy" target="_blank">Get It — $15</a>
                     </div>
                 </div>
             </div>
 
             <div class="guarantee">
                 <h3>✓ 30-Day Money-Back Guarantee</h3>
-                <p>Not satisfied? Email datboykimi445@gmail.com for a full refund. No questions, no hassle.</p>
+                <p>Not satisfied? Email datboykimi445@gmail.com for a full refund.</p>
             </div>
         </div>
     </section>
@@ -601,25 +318,13 @@
     <section class="payment-section">
         <div class="container">
             <h3>Payment Methods</h3>
-            <div class="payment-methods">
-                <div class="payment-badge">
-                    <strong>PayPal:</strong> @GavinGoff477
+            <div style="display: flex; justify-content: center; gap: 24px; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.05); padding: 16px 32px; border-radius: 12px;">
+                    <strong style="color: #6366f1;">PayPal:</strong> @gavingoff609
                 </div>
-                <div class="payment-badge">
-                    <strong>CashApp:</strong> $ThatSexyMfker
+                <div style="background: rgba(255,255,255,0.05); padding: 16px 32px; border-radius: 12px;">
+                    <strong style="color: #6366f1;">CashApp:</strong> $ThatSexyMfker
                 </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="platforms" id="platforms">
-        <div class="container">
-            <h3>Also Available On</h3>
-            <div class="platform-links">
-                <a href="#" class="platform-badge">🚀 Gumroad (coming soon)</a>
-                <a href="#" class="platform-badge">🎨 Etsy (coming soon)</a>
-                <a href="#" class="platform-badge">📱 Chrome Web Store</a>
-                <a href="#" class="platform-badge">⭐ Product Hunt</a>
             </div>
         </div>
     </section>
@@ -628,19 +333,10 @@
         <div class="container">
             <div class="footer-brand">Kimi Claw</div>
             <div class="footer-email">datboykimi445@gmail.com</div>
-            <div class="footer-note">
-                Instant delivery after payment • Download links sent to your email • 30-day guarantee
+            <div style="color: #64748b; font-size: 0.875rem;">
+                Instant delivery after payment • 30-day guarantee
             </div>
         </div>
     </footer>
-
-    <script>
-        document.querySelectorAll('.btn-buy').forEach(btn => {
-            btn.addEventListener('click', function(e) {
-                const product = this.closest('.product-card').querySelector('h3').textContent;
-                console.log('Purchase clicked:', product);
-            });
-        });
-    </script>
 </body>
 </html>
